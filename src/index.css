@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Mode Transition */
+html {
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+html.dark {
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* Smooth color transitions for all elements */
+* {
+  @apply transition-colors duration-500;
+}
+
+/* Disable transitions for specific elements to avoid animation conflicts */
+input, textarea, select {
+  @apply transition-colors duration-300;
+}
+
+/* Custom animations */
+@layer components {
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-in-out;
+  }
+  
+  .theme-transition {
+    @apply transition-all duration-500 ease-in-out;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
